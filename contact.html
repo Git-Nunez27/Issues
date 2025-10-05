@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ติดต่อเรา — Contact</title>
+  <style>
+    :root{--bg:#f7f9fb;--card:#fff;--accent:#0066cc;--muted:#6b7280}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.5;background:var(--bg);margin:0;padding:32px}
+    .container{max-width:760px;margin:0 auto}
+    .card{background:var(--card);padding:28px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,.08)}
+    h1{margin:0 0 6px;font-size:1.6rem}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:.88rem;color:#111;margin-bottom:6px}
+    input[type="text"],input[type="email"],textarea,select{width:100%;padding:10px 12px;border:1px solid #e6e9ee;border-radius:8px;font-size:1rem}
+    textarea{grid-column:1 / -1;min-height:140px;resize:vertical}
+    .full{grid-column:1 / -1}
+    .actions{display:flex;gap:8px;align-items:center;margin-top:8px}
+    button{background:var(--accent);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+    button[disabled]{opacity:.6;cursor:not-allowed}
+    .meta{margin-top:18px;color:var(--muted);font-size:.95rem}
+    .success{display:none;background:#ecfdf5;border:1px solid #bbf0d6;color:#065f46;padding:10px;border-radius:8px;margin-top:12px}
+    .error{color:#b91c1c;font-size:.9rem;margin-top:6px}
+    @media (max-width:640px){form{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>ติดต่อเรา</h1>
+      <p class="lead">มีคำถามหรือขอความช่วยเหลือ? กรอกข้อมูลด้านล่างแล้วกดส่ง เราจะแจ้งกลับโดยเร็วที่สุด</p>
+      <form id="contactForm" novalidate>
+        <div>
+          <label for="name">ชื่อ-สกุล</label>
+          <input id="name" name="name" type="text" placeholder="เช่น สมชาย ใจดี" required>
+          <div class="error" id="error-name" aria-live="polite"></div>
+        </div>
+
+        <div>
+          <label for="email">อีเมล</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          <div class="error" id="error-email" aria-live="polite"></div>
+        </div>
+
+        <div class="full">
+          <label for="subject">หัวข้อ</label>
+          <input id="subject" name="subject" type="text" placeholder="หัวข้อข้อความ" required>
+          <div class="error" id="error-subject" aria-live="polite"></div>
+        </div>
+
+        <div class="full">
+          <label for="message">ข้อความ</label>
+          <textarea id="message" name="message" placeholder="เขียนข้อความของคุณที่นี่..." required></textarea>
+          <div class="error" id="error-message" aria-live="polite"></div>
+        </div>
+
+        <div class="full actions">
+          <button id="submitBtn" type="submit">ส่งข้อความ</button>
+          <button id="mailtoBtn" type="button">เปิดอีเมล</button>
+          <div style="flex:1"></div>
+        </div>
+
+        <div class="success" id="successBox" role="status" aria-live="polite">ขอบคุณ! ข้อความของคุณถูกส่งเรียบร้อย (จำลอง) — เราจะแจ้งกลับเร็ว ๆ นี้</div>
+      </form>
+
+      <div class="meta">
+        <strong>ที่อยู่:</strong> บริษัท ตัวอย่าง จำกัด, กรุงเทพฯ<br>
+        <strong>โทร:</strong> 02-123-4567 &nbsp;|&nbsp; <strong>อีเมล:</strong> info@example.com<br>
+        (ฟอร์มนี้เป็นตัวอย่างแบบฝังหน้า — เพิ่มการเชื่อมต่อฝั่งเซิร์ฟเวอร์หรือบริการอีเมลเมื่อพร้อม)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const mailtoBtn = document.getElementById('mailtoBtn');
+    const successBox = document.getElementById('successBox');
+
+    function setError(id, message) {
+      const el = document.getElementById('error-' + id);
+      el.textContent = message || '';
+      return !message;
+    }
+
+    function validate() {
+      let ok = true;
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const subject = form.subject.value.trim();
+      const message = form.message.value.trim();
+
+      if (name.length < 2) { ok = false; setError('name','กรุณาใส่ชื่ออย่างน้อย 2 ตัวอักษร'); } else setError('name','');
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { ok = false; setError('email','กรุณาใส่อีเมลที่ถูกต้อง'); } else setError('email','');
+
+      if (subject.length < 2) { ok = false; setError('subject','กรุณาใส่หัวข้อ'); } else setError('subject','');
+
+      if (message.length < 6) { ok = false; setError('message','กรุณาใส่ข้อความอย่างน้อย 6 ตัวอักษร'); } else setError('message','');
+
+      return ok;
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!validate()) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังส่ง...';
+
+      // Simulate network request — replace with fetch() to your API when ready.
+      setTimeout(()=>{
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'ส่งข้อความ';
+        successBox.style.display = 'block';
+        form.reset();
+      }, 900);
+    });
+
+    mailtoBtn.addEventListener('click', ()=>{
+      const subject = encodeURIComponent(form.subject.value || 'สอบถาม');
+      const body = encodeURIComponent(`ชื่อ: ${form.name.value}\nอีเมล: ${form.email.value}\n\n${form.message.value}`);
+      window.location.href = `mailto:info@example.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
